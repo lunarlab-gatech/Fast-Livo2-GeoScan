@@ -2,6 +2,8 @@
 
 ## FAST-LIVO2: Fast, Direct LiDAR-Inertial-Visual Odometry
 
+## FAST-LIVO2 [neural_mapping]: Refer to README_M2MAPPING.md for running M2Mapping-required FAST-LIVO2 and reforming new rosbag.
+
 ### 📢 News
 
 - 🔓 **2025-01-23**: Code released!  
