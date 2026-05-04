@@ -2,6 +2,10 @@
 
 ## FAST-LIVO2: Fast, Direct LiDAR-Inertial-Visual Odometry
 
+## FAST-LIVO2 GeoScan [main]: For modified Fast-LIVO2 on fisheye, undistorted fisheye and realsense. Refer to README_R2D.md and README_R2S.md.
+
+## FAST-LIVO2 GeoScan [neural_mapping]: For modified Fast-LIVO2 variant of M2Mapping.
+
 ### 📢 News
 
 - 🔓 **2025-01-23**: Code released!  
