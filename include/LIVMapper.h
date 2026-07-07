@@ -165,6 +165,7 @@ public:
   ros::Subscriber sub_imu;
   ros::Subscriber sub_img;
   ros::Publisher pubLaserCloudFullRes;
+  ros::Publisher pubLaserCloudBody;
   ros::Publisher pubNormal;
   ros::Publisher pubSubVisualMap;
   ros::Publisher pubLaserCloudEffect;

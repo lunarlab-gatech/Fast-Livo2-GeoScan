@@ -198,6 +198,7 @@ void LIVMapper::initializeSubscribersAndPublishers(ros::NodeHandle &nh, image_tr
   sub_img = nh.subscribe(img_topic, 200000, &LIVMapper::img_cbk, this);
   
   pubLaserCloudFullRes = nh.advertise<sensor_msgs::PointCloud2>("/cloud_registered", 100);
+  pubLaserCloudBody = nh.advertise<sensor_msgs::PointCloud2>("/cloud_registered_body", 100);
   pubNormal = nh.advertise<visualization_msgs::MarkerArray>("visualization_marker", 100);
   pubSubVisualMap = nh.advertise<sensor_msgs::PointCloud2>("/cloud_visual_sub_map_before", 100);
   pubLaserCloudEffect = nh.advertise<sensor_msgs::PointCloud2>("/cloud_effected", 100);
@@ -1187,6 +1188,13 @@ void LIVMapper::publish_frame_world(const ros::Publisher &pubLaserCloudFullRes, 
   laserCloudmsg.header.stamp = ros::Time::now(); //.fromSec(last_timestamp_lidar);
   laserCloudmsg.header.frame_id = "camera_init";
   pubLaserCloudFullRes.publish(laserCloudmsg);
+
+  /*** Publish body-frame cloud for ScanContext ***/
+  sensor_msgs::PointCloud2 laserCloudBodyMsg;
+  pcl::toROSMsg(*feats_undistort, laserCloudBodyMsg);
+  laserCloudBodyMsg.header.stamp = laserCloudmsg.header.stamp;
+  laserCloudBodyMsg.header.frame_id = "body";
+  pubLaserCloudBody.publish(laserCloudBodyMsg);
 
   /**************** save map ****************/
   /* 1. make sure you have enough memories
